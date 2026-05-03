@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="BloodBridge — Real-time blood management system connecting donors, hospitals, and blood banks across Bangalore.">
+    <title>BloodBridge — Every Drop Counts</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Leaflet.js -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Leaflet Routing Machine (free OSRM) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
+
+    <!-- Supabase JS v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+    <!-- Design System -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <!-- Page Styles -->
+    <link rel="stylesheet" href="css/homepage.css">
+    <link rel="stylesheet" href="css/hospital.css">
+    <link rel="stylesheet" href="css/bloodbank.css">
+    <link rel="stylesheet" href="css/bloodbank-tabs.css">
+    <link rel="stylesheet" href="css/donor.css">
+    <link rel="stylesheet" href="css/map.css">
+
+    <!-- Favicon (inline SVG blood drop) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2C16 2 6 14 6 20a10 10 0 0020 0C26 14 16 2 16 2z' fill='%23C0392B'/></svg>">
+</head>
+
+<body>
+    <!-- Toast Container -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay" aria-hidden="true">
+        <div id="modal-content" class="modal-content"></div>
+    </div>
+
+    <!-- Realtime Update Banner -->
+    <div id="realtime-banner" class="realtime-banner" aria-hidden="true"></div>
+
+    <!-- Main Application Shell -->
+    <div id="app-shell">
+        <!-- Sidebar (injected by components.js based on current route) -->
+        <aside id="sidebar" class="sidebar" aria-hidden="true"></aside>
+
+        <!-- Main Content Area -->
+        <main id="app" class="app-main" role="main">
+            <!-- Page content injected here by router -->
+        </main>
+    </div>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+
+    <!-- Scripts (ES6 Modules) -->
+    <script type="module" src="js/data-store.js"></script>
+    <script type="module" src="js/animations.js"></script>
+    <script type="module" src="js/components.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
